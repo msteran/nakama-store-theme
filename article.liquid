@@ -1,0 +1,25 @@
+<div style="max-width:860px; margin:0 auto; padding:60px 40px;">
+  <div class="fade-up" style="margin-bottom:40px;">
+    <a href="{{ blog.url }}" style="font-size:0.82rem; color:var(--gold); text-decoration:none;">← {{ blog.title }}</a>
+    <h1 style="font-family:'Cinzel Decorative',serif; font-size:clamp(1.6rem,4vw,2.6rem); color:var(--white); margin:20px 0 16px; line-height:1.2;">{{ article.title }}</h1>
+    <p style="font-size:0.82rem; color:rgba(245,237,214,0.45); letter-spacing:0.1em;">{{ article.published_at | date: '%d de %B, %Y' }} · Por {{ article.author }}</p>
+  </div>
+
+  {% if article.image %}
+    <div class="fade-up" style="border-radius:8px; overflow:hidden; margin-bottom:40px; border:1px solid rgba(200,134,10,0.2);">
+      <img src="{{ article.image | image_url: width: 1200 }}" alt="{{ article.image.alt }}" style="width:100%; display:block;">
+    </div>
+  {% endif %}
+
+  <div class="fade-up" style="color:rgba(245,237,214,0.85); line-height:1.9; font-size:0.95rem;">
+    {{ article.content }}
+  </div>
+
+  {% if article.tags.size > 0 %}
+    <div style="margin-top:40px; padding-top:28px; border-top:1px solid rgba(200,134,10,0.15);">
+      {% for tag in article.tags %}
+        <a href="{{ blog.url }}/tagged/{{ tag | handleize }}" style="display:inline-block; padding:5px 14px; border:1px solid rgba(200,134,10,0.3); border-radius:20px; font-size:0.78rem; color:var(--gold); text-decoration:none; margin:4px;">{{ tag }}</a>
+      {% endfor %}
+    </div>
+  {% endif %}
+</div>

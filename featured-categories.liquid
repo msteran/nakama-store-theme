@@ -1,0 +1,69 @@
+<section class="categories-section">
+  <div class="section-header fade-up">
+    <span class="section-eyebrow">Explora el Grand Line</span>
+    <h2 class="section-title">Nuestras <span>Colecciones</span></h2>
+    <div class="section-divider">
+      <span class="divider-line"></span>
+      <span class="divider-anchor">⚓</span>
+      <span class="divider-line right"></span>
+    </div>
+  </div>
+
+  <div class="categories-grid">
+    {% if collections.all.size > 0 %}
+      {% for collection in collections.all limit: 4 %}
+        <a href="{{ collection.url }}" class="category-card fade-up">
+          {% if collection.image %}
+            <img src="{{ collection.image | image_url: width: 600 }}" alt="{{ collection.title }}" class="category-img" loading="lazy">
+          {% else %}
+            <div class="category-img" style="background: linear-gradient(135deg, #0a0f2c, #1a2468); width:100%; height:100%; display:flex; align-items:center; justify-content:center; font-size:5rem;">
+              {% case forloop.index %}
+                {% when 1 %}🏴‍☠️
+                {% when 2 %}⚔️
+                {% when 3 %}🍖
+                {% when 4 %}🗺️
+              {% endcase %}
+            </div>
+          {% endif %}
+          <div class="category-overlay"></div>
+          <div class="category-content">
+            <span class="category-tag">Colección</span>
+            <h3 class="category-name">{{ collection.title }}</h3>
+            <span class="category-cta">Ver todo →</span>
+          </div>
+        </a>
+      {% endfor %}
+    {% else %}
+      <!-- Placeholder categories -->
+      {% assign cat_names = 'Camisetas Luffy,Ropa Zoro,Colección Nami,Accesorios Sanji' | split: ',' %}
+      {% assign cat_emojis = '🏴‍☠️,⚔️,🗺️,🍖' | split: ',' %}
+      {% assign cat_tags = 'Capitán,Vice-capitán,Navegante,Cocinero' | split: ',' %}
+      {% for name in cat_names %}
+        <a href="/collections/{{ name | handleize }}" class="category-card fade-up">
+          <div class="category-img" style="background: linear-gradient(135deg, #0a0f2c 0%, #1a2468 100%); width:100%; height:100%; display:flex; align-items:center; justify-content:center; font-size:5rem;">
+            {{ cat_emojis[forloop.index0] }}
+          </div>
+          <div class="category-overlay"></div>
+          <div class="category-content">
+            <span class="category-tag">{{ cat_tags[forloop.index0] }}</span>
+            <h3 class="category-name">{{ name }}</h3>
+            <span class="category-cta">Ver todo →</span>
+          </div>
+        </a>
+      {% endfor %}
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Categorías",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Categorías",
+      "category": "Collection"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ gift_card.initial_value | money_without_trailing_zeros }} {{ 'general.gift_card.subtext' | t }} &mdash; {{ shop.name }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Raleway:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Raleway',sans-serif;background:#050B20;color:#F5EDD6;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px;}
+    .card{max-width:480px;width:100%;background:rgba(13,21,64,0.8);border:1px solid rgba(200,134,10,0.4);border-radius:12px;padding:48px;text-align:center;}
+    h1{font-family:'Cinzel Decorative',serif;color:#FFD700;font-size:1.8rem;margin-bottom:8px;}
+    .amount{font-size:3rem;font-weight:700;color:#F0B429;margin:24px 0;}
+    .code{background:rgba(0,0,0,0.3);border:1px dashed rgba(200,134,10,0.4);border-radius:6px;padding:16px 24px;font-size:1.1rem;letter-spacing:0.2em;color:#F5EDD6;margin:24px 0;word-break:break-all;}
+    p{color:rgba(245,237,214,0.6);font-size:0.88rem;line-height:1.6;}
+    .btn{display:inline-block;margin-top:24px;padding:14px 32px;background:linear-gradient(135deg,#C8860A,#F0B429);color:#0A0F2C;font-weight:700;font-size:0.88rem;letter-spacing:0.1em;text-transform:uppercase;border-radius:4px;text-decoration:none;}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div style="font-size:3rem;margin-bottom:20px;">🎁</div>
+    <h1>Gift Card</h1>
+    <h2 style="color:rgba(245,237,214,0.6);font-size:0.9rem;font-weight:400;margin-top:4px;">{{ shop.name }}</h2>
+    <div class="amount">
+      {% if gift_card.balance != gift_card.initial_value %}
+        <span style="font-size:1rem;color:rgba(245,237,214,0.5);text-decoration:line-through;display:block;">{{ gift_card.initial_value | money }}</span>
+      {% endif %}
+      {{ gift_card.balance | money }}
+    </div>
+    <p>Tu código de regalo:</p>
+    <div class="code">{{ gift_card.code | format_code }}</div>
+    {% if gift_card.expires_on %}
+      <p>Válida hasta: {{ gift_card.expires_on | date: '%d/%m/%Y' }}</p>
+    {% endif %}
+    <a href="{{ shop.url }}" class="btn">⚓ Ir a la Tienda</a>
+  </div>
+</body>
+</html>

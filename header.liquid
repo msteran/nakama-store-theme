@@ -1,0 +1,34 @@
+<header class="site-header">
+  <div class="header-inner">
+    <a href="{{ routes.root_url }}" class="site-logo">
+      <span class="logo-main">{{ shop.name | default: 'Nakama Store' }}</span>
+      <span class="logo-sub">⚓ Ropa Anime · One Piece ⚓</span>
+    </a>
+
+    <nav class="site-nav" role="navigation" aria-label="Main navigation">
+      <a href="{{ routes.root_url }}" class="nav-link">Inicio</a>
+      <a href="{{ routes.collections_url }}" class="nav-link">Tienda</a>
+      <a href="/collections/camisetas" class="nav-link">Camisetas</a>
+      <a href="/collections/accesorios" class="nav-link">Accesorios</a>
+      <a href="/pages/sobre-nosotros" class="nav-link">Nosotros</a>
+    </nav>
+
+    <div class="header-actions">
+      <a href="/pages/buscar" class="header-icon" aria-label="Buscar">🔍</a>
+      <a href="{{ routes.account_url }}" class="header-icon" aria-label="Mi cuenta">👤</a>
+      <a href="{{ routes.cart_url }}" class="header-icon" aria-label="Carrito">
+        🛒
+        {% if cart.item_count > 0 %}
+          <span class="cart-count">{{ cart.item_count }}</span>
+        {% endif %}
+      </a>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": []
+}
+{% endschema %}

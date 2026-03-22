@@ -1,0 +1,20 @@
+{
+  "general": {
+    "search": {
+      "placeholder": "Buscar productos...",
+      "submit": "Buscar"
+    },
+    "cart": {
+      "title": "Carrito",
+      "empty": "Tu carrito está vacío, ¡Nakama!",
+      "checkout": "Finalizar Compra"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Añadir al Carrito",
+      "sold_out": "Agotado",
+      "unavailable": "No Disponible"
+    }
+  }
+}

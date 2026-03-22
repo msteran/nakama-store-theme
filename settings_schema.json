@@ -1,0 +1,44 @@
+{
+  "name": "Nakama Store - One Piece Theme",
+  "theme_author": "Nakama Store",
+  "theme_version": "1.0.0",
+  "theme_documentation_url": "https://nakamastore.co",
+  "theme_support_url": "https://nakamastore.co/pages/contacto",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Colores del Tema"
+    },
+    {
+      "type": "color",
+      "id": "color_primary",
+      "label": "Color Primario (Dorado)",
+      "default": "#C8860A"
+    },
+    {
+      "type": "color",
+      "id": "color_accent",
+      "label": "Color Acento (Rojo)",
+      "default": "#CC2200"
+    },
+    {
+      "type": "header",
+      "content": "Redes Sociales"
+    },
+    {
+      "type": "url",
+      "id": "social_instagram",
+      "label": "Instagram"
+    },
+    {
+      "type": "url",
+      "id": "social_tiktok",
+      "label": "TikTok"
+    },
+    {
+      "type": "url",
+      "id": "social_facebook",
+      "label": "Facebook"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="{{ routes.root_url }}" class="site-logo" style="display:block;margin-bottom:4px;">
+          <span class="logo-main">{{ shop.name | default: 'Nakama Store' }}</span>
+          <span class="logo-sub">⚓ Ropa Anime · One Piece ⚓</span>
+        </a>
+        <p>Somos una tripulación apasionada por One Piece y el anime. Cada prenda es una aventura, cada cliente es un Nakama.</p>
+        <div class="social-links">
+          <a href="#" class="social-link" aria-label="Instagram">📸</a>
+          <a href="#" class="social-link" aria-label="TikTok">🎵</a>
+          <a href="#" class="social-link" aria-label="Facebook">📘</a>
+          <a href="#" class="social-link" aria-label="WhatsApp">💬</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Colecciones</h4>
+        <ul class="footer-links">
+          <li><a href="/collections/luffy">Luffy</a></li>
+          <li><a href="/collections/zoro">Zoro</a></li>
+          <li><a href="/collections/nami">Nami</a></li>
+          <li><a href="/collections/sanji">Sanji</a></li>
+          <li><a href="/collections/accesorios">Accesorios</a></li>
+          <li><a href="/collections/novedades">Novedades</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Ayuda</h4>
+        <ul class="footer-links">
+          <li><a href="/pages/envios">Envíos</a></li>
+          <li><a href="/pages/devoluciones">Devoluciones</a></li>
+          <li><a href="/pages/guia-de-tallas">Guía de Tallas</a></li>
+          <li><a href="/pages/faq">Preguntas Frecuentes</a></li>
+          <li><a href="/pages/contacto">Contáctanos</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <ul class="footer-links">
+          <li><a href="mailto:hola@nakamastore.co">hola@nakamastore.co</a></li>
+          <li><a href="https://wa.me/573000000000">WhatsApp</a></li>
+          <li><a href="#">Bogotá, Colombia</a></li>
+          <li style="margin-top:16px;color:rgba(245,237,214,0.5);font-size:0.82rem;">Lun-Vie: 9am - 6pm</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© {{ 'now' | date: '%Y' }} {{ shop.name }}. Todos los derechos reservados.</p>
+      <p>One Piece © Eiichiro Oda / Shueisha. No somos afiliados oficiales.</p>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": []
+}
+{% endschema %}

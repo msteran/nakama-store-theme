@@ -1,0 +1,49 @@
+<section class="newsletter-section">
+  <div class="newsletter-inner fade-up">
+    <span class="section-eyebrow">Únete a la Tripulación</span>
+    <h2 class="section-title" style="font-size:2rem;">¡Sé el Primero en <span>Saberlo!</span></h2>
+    <p style="font-size:0.9rem; color:rgba(245,237,214,0.65); margin-top:12px; line-height:1.7;">
+      Suscríbete y recibe un <strong style="color:var(--gold);">10% de descuento</strong> en tu primer pedido. 
+      Novedades, lanzamientos exclusivos y ofertas para Nakamas.
+    </p>
+    {% form 'customer', id: 'newsletter-form' %}
+      {{ form.errors | default_errors }}
+      {% if form.posted_successfully? %}
+        <p style="color:var(--gold-bright); margin-top:20px; font-weight:600;">¡Bienvenido a bordo, Nakama! 🏴‍☠️</p>
+      {% else %}
+        <div class="newsletter-form">
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <input
+            type="email"
+            name="contact[email]"
+            id="newsletter-email"
+            class="newsletter-input"
+            placeholder="tu@email.com"
+            autocorrect="off"
+            autocapitalize="off"
+            required
+          >
+          <button type="submit" class="btn-primary">
+            <span>¡Zarpar!</span>
+          </button>
+        </div>
+      {% endif %}
+    {% endform %}
+    <p style="font-size:0.75rem; color:rgba(245,237,214,0.35); margin-top:14px;">
+      Sin spam. Puedes desuscribirte cuando quieras. 🏴‍☠️
+    </p>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Newsletter",
+      "category": "Promotional"
+    }
+  ]
+}
+{% endschema %}

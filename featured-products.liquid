@@ -1,0 +1,115 @@
+<section class="products-section">
+  <div class="section-header fade-up">
+    <span class="section-eyebrow">Tesoros del Grand Line</span>
+    <h2 class="section-title">Productos <span>Destacados</span></h2>
+    <div class="section-divider">
+      <span class="divider-line"></span>
+      <span class="divider-anchor">⚓</span>
+      <span class="divider-line right"></span>
+    </div>
+  </div>
+
+  <div class="products-grid">
+    {% if section.settings.collection != blank %}
+      {% assign featured = collections[section.settings.collection] %}
+    {% else %}
+      {% assign featured = collections.all %}
+    {% endif %}
+
+    {% if featured.products.size > 0 %}
+      {% for product in featured.products limit: 8 %}
+        <a href="{{ product.url }}" class="product-card fade-up">
+          {% if product.compare_at_price > product.price %}
+            <span class="product-badge">OFERTA</span>
+          {% elsif product.created_at > 'now' | date: '%Y-%m-%d' | date_minus: 30 %}
+            <span class="product-badge new">NUEVO</span>
+          {% endif %}
+
+          <div class="product-img-wrap">
+            {% if product.featured_image %}
+              <img
+                src="{{ product.featured_image | image_url: width: 500 }}"
+                alt="{{ product.featured_image.alt | default: product.title }}"
+                class="product-img"
+                loading="lazy"
+              >
+            {% else %}
+              <div class="product-img-placeholder">🏴‍☠️</div>
+            {% endif %}
+          </div>
+
+          <div class="product-info">
+            <span class="product-character">
+              {% if product.type != blank %}{{ product.type }}{% else %}One Piece{% endif %}
+            </span>
+            <h3 class="product-name">{{ product.title }}</h3>
+            <div class="product-footer">
+              <div>
+                {% if product.compare_at_price > product.price %}
+                  <span class="price-compare">{{ product.compare_at_price | money }}</span>
+                {% endif %}
+                <span class="product-price">{{ product.price | money }}</span>
+              </div>
+              <button class="btn-add-cart" 
+                onclick="event.preventDefault(); addToCart({{ product.variants.first.id }})">
+                🛒 Añadir
+              </button>
+            </div>
+          </div>
+        </a>
+      {% endfor %}
+    {% else %}
+      <!-- Placeholder products -->
+      {% assign demo_products = 'Camiseta Luffy Gear 5,Hoodie Zoro Tres Espadas,Camiseta Nami Clima-Tact,Camiseta Sanji Diable Jambe,Sudadera Nico Robin,Camiseta Usopp Sniper,Hoodie Brook Yohoho,Camiseta Chopper' | split: ',' %}
+      {% assign demo_chars = 'Monkey D. Luffy,Roronoa Zoro,Nami,Vinsmoke Sanji,Nico Robin,God Usopp,Brook,Tony Tony Chopper' | split: ',' %}
+      {% assign demo_emojis = '🏴‍☠️,⚔️,🌩️,🔥,🌸,🎯,💀,🦌' | split: ',' %}
+      {% assign demo_prices = '89900,99900,85900,89900,95900,79900,109900,79900' | split: ',' %}
+
+      {% for name in demo_products %}
+        <div class="product-card fade-up">
+          {% if forloop.index == 1 or forloop.index == 5 %}
+            <span class="product-badge">OFERTA</span>
+          {% elsif forloop.index == 3 or forloop.index == 7 %}
+            <span class="product-badge new">NUEVO</span>
+          {% endif %}
+          <div class="product-img-wrap">
+            <div class="product-img-placeholder">{{ demo_emojis[forloop.index0] }}</div>
+          </div>
+          <div class="product-info">
+            <span class="product-character">{{ demo_chars[forloop.index0] }}</span>
+            <h3 class="product-name">{{ name }}</h3>
+            <div class="product-footer">
+              <span class="product-price">${{ demo_prices[forloop.index0] }}</span>
+              <button class="btn-add-cart">🛒 Añadir</button>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    {% endif %}
+  </div>
+
+  <div style="text-align:center; margin-top:50px;" class="fade-up">
+    <a href="{{ routes.collections_url }}" class="btn-primary">
+      <span>Ver Toda la Colección ⚓</span>
+    </a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Productos Destacados",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Colección a mostrar"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Productos Destacados",
+      "category": "Collection"
+    }
+  ]
+}
+{% endschema %}
